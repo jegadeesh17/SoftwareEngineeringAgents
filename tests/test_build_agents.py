@@ -625,11 +625,11 @@ def test_quality_gates_survive_the_lean_workflow():
 def test_principal_architect_is_the_default_and_its_gates_are_wired():
     roles = _real_roles()
 
-    for text in ("principal_architect", "client_delivery", "Phase 2.1b", "Even a rough sketch is required", "Socratic",
+    for text in ("principal_architect", "client_delivery", "Phase 2.1b", "teach me", "### Learning notes", "gap ADR", "Socratic",
                  "Seam lock", "retry cap 0", "Seam failure detected between", "**3 failed attempts**",
                  "docs/viva-log.md", "User's Chosen Architecture"):
         assert text in roles["orchestrator"].body, text
-    for text in ("critique", "deepen", "Provocations", "Explicit Trade-offs Accepted"):
+    for text in ("critique", "deepen", "Provocations", "Explicit Trade-offs Accepted", "Recommended"):
         assert text in roles["software-architect"].body, text
     for text in ('"kind": "seam"', "locked_interfaces"):
         assert text in roles["task-planner"].body, text
@@ -637,8 +637,10 @@ def test_principal_architect_is_the_default_and_its_gates_are_wired():
         assert "Boundary guardrail" in roles[name].body, name
         assert '"failure_class": "seam"' in roles[name].body, name
     reviewer = roles["adversarial-reviewer"]
-    for text in ("Entropy", "### Viva questions", "viva-grade"):
+    for text in ("Entropy", "### Viva questions", "viva-grade", "Never name a file", "System behavior"):
         assert text in reviewer.body, text
+    viva = reviewer.body.split("## Viva", 1)[1].split("## Return", 1)[0]
+    assert "file:line" not in viva
     assert not {"Write", "Edit"} & set(reviewer.claude_tools)
 
 

@@ -24,6 +24,7 @@ Your mindset: assume the code is broken until proven otherwise. You review; you 
 - The sections of `docs/SPEC.md` and `docs/ARCHITECTURE.md` that cover the changed files (the `context` of the milestone's tasks).
 - This milestone's entries in `docs/QA_RESULTS.json`.
 - `docs/CODEBASE_MAP.md`, if it exists. The project already had code, and your delegation message names the base commit the work started from.
+- In `principal_architect` mode, for the viva: `docs/DECISIONS.md` and `## Architecture decisions` in `docs/PROJECT_MENTAL_MODEL.md`.
 
 ## Check
 
@@ -73,12 +74,12 @@ Everything you read stays in your context and is re-sent on every later turn, so
 
 ## Viva (`principal_architect` only)
 
-With an APPROVED verdict, append `### Viva questions`: exactly 2 questions filled with real names from this milestone, each with a `Grading key` of 3-5 points with `file:line`.
+The viva checks that the user can defend the architecture of this milestone the way an interviewer or stakeholder would ask: which decisions were made, why, and how the system behaves. It does not test knowledge of the code. With an APPROVED verdict, append `### Viva questions`: exactly 2 questions about this milestone, using the real names of its modules, seams and ADRs. Never name a file, function, class, variable or line, and never ask about syntax, library calls or implementation details: the user must be able to answer from `docs/ARCHITECTURE.md` and `docs/DECISIONS.md` alone. Give each question a `Grading key` of 3-5 points, each citing an ADR (such as `ADR-0003`) or a `docs/ARCHITECTURE.md` section heading. Draw on `## Architecture decisions`; when this milestone relies on a decision that has a `### Learning notes` entry, ask about that one.
 
-1. *"In this milestone, why did we structure [Module/Seam X] this way instead of [Alternative Y]? What is the main trade-off of this choice?"*
-2. *"Trace the data flow through [File/Function Z]. What breaks first if [Dependency/Load condition] fails or spikes 10x, and how does the current code handle it?"*
+1. **Decision:** *"You chose [decision from an ADR this milestone relies on] over [the alternative that ADR rejected]. What did that buy, what did it cost, and what would make you revisit it?"*
+2. **System behavior:** *"If [an external dependency or seam this milestone touches] fails or its load grows 10x, which module notices first, what does the user see, and which decision limits the damage?"*
 
-**viva-grade mode:** your delegation message holds the questions, the keys and the user's typed answers. Grade each answer candidly against its key. "I don't know" or "the agent wrote it" is a FAIL. On FAIL, explain the exact code path with `file:line` and give one follow-up question with its key. Write no files.
+**viva-grade mode:** your delegation message holds the questions, the keys and the user's typed answers. Grade each answer candidly against its key, on reasoning, not vocabulary: a plain-words answer that reaches the key's points is a PASS. "I don't know" or "the agent wrote it" is a FAIL. On FAIL, explain at the architecture level which modules, seams and ADR are involved and what happens, without file or line references, and give one follow-up question at the same level, with its key. Write no files.
 
 ## Return (exactly this format)
 
@@ -100,7 +101,7 @@ viva-grade mode returns instead:
 ### Viva grade
 Q<n>: PASS | FAIL
 Why: <one line>
-Code path: <file:line, what happens>   (FAIL only)
+Explanation: <modules, seams and ADR involved, and what happens>   (FAIL only)
 Follow-up: <question>   (FAIL only)
 Key: <3-5 points for the follow-up>   (FAIL only)
 ```
