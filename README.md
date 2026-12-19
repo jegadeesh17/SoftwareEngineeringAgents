@@ -208,7 +208,7 @@ Every build leaves a short retro on your machine, in `~/.sea/retros/<project>-<d
 
 In Claude Code the first write outside the project asks for permission. Approve it, or add `"Edit(~/.sea/**)"` to `permissions.allow` in `~/.claude/settings.json`.
 
-Token use per agent (runs, turns, average and peak context) is measured from Claude Code's own session transcripts by `usage.py` (`engine/usage.py` in this repository, installed as `~/.sea/usage.py`, and copied into the plugin's `team/` folder). `/judge-retros` runs it to fill in usage for each retro. You can run it yourself on any project: `python ~/.sea/usage.py <project folder>`.
+Token use per agent (runs, turns, average and peak context) is measured from Claude Code's own session transcripts by `usage.py` (`engine/usage.py` in this repository, installed as `~/.sea/usage.py` by the installer; the plugin does not ship it). `/judge-retros` runs it to fill in usage for each retro. You can run it yourself on any project: `python ~/.sea/usage.py <project folder>`.
 
 To learn from your retros, open Claude Code in a clone of this repository and run `/judge-retros`. It validates every retro in `~/.sea/retros/`, scores each agent itself from the logs and the project's `docs/QA_RESULTS.json` and review verdicts, clusters recurring problems and cost hot spots, ranks any drop in quality after a change to the agents first, checks whether a later commit already fixed each problem, and writes `retros/REPORT.md` with concrete edits to the agents. You decide what to change.
 

@@ -26,8 +26,7 @@ antigravity_tools = ["view_file", "invoke_subagent"]
 ORCH_BODY = "# Lead\n\n<!-- TEAM_TABLE -->\n"
 
 QA_BANNER = (
-    "<!-- GENERATED from agents/qa-tester.md — edit the source and run "
-    "python -m engine.build_agents -->\n\n"
+    "<!-- GENERATED from agents/qa-tester.md — edit the source and regenerate -->\n\n"
 )
 
 
@@ -102,8 +101,7 @@ def test_orchestrator_is_antigravity_main_agent_and_claude_slash_command(tmp_pat
         "---\n"
         'description: "Orchestrator: Leads the team"\n'
         "---\n\n"
-        "<!-- GENERATED from agents/orchestrator.md — edit the source and run "
-        "python -m engine.build_agents -->\n\n"
+        "<!-- GENERATED from agents/orchestrator.md — edit the source and regenerate -->\n\n"
         "# Lead\n\n"
         "| Agent | Id | Runs for | Slots | Delegate when | It produces |\n"
         "|---|---|---|---|---|---|\n"
@@ -209,7 +207,7 @@ def test_build_removes_stale_generated_agents_but_keeps_hand_written(tmp_path):
     build_agents.main([], root=tmp_path)
     stale_text = (
         "---\nname: old-role\n---\n\n"
-        "<!-- GENERATED from agents/old-role.md — edit the source and run python -m engine.build_agents -->\n\nold\n"
+        "<!-- GENERATED from agents/old-role.md — edit the source and regenerate -->\n\nold\n"
     )
     stale_claude = tmp_path / ".claude" / "agents" / "old-role.md"
     stale_claude.write_text(stale_text, encoding="utf-8")

@@ -244,7 +244,7 @@ def render_team_table(roles: List[Role]) -> str:
 
 
 def _banner(role: Role) -> str:
-    return f"{GENERATED_MARKER}{role.name}.md — edit the source and run python -m engine.build_agents -->\n\n"
+    return f"{GENERATED_MARKER}{role.name}.md — edit the source and regenerate -->\n\n"
 
 
 def _yaml_string(value: str) -> str:

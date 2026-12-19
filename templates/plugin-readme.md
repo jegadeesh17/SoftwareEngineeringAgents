@@ -4,6 +4,27 @@ An AI engineering team for Claude Code, installed as the plugin `sea`. Run `/sea
 
 Source, documentation and issues: https://github.com/jegadeesh17/SoftwareEngineeringAgents
 
+## Install
+
+In Claude Code 2.1.275 or later:
+
+```
+/plugin install sea --marketplace jegadeesh17/SoftwareEngineeringAgents
+```
+
+In earlier versions, run `/plugin marketplace add jegadeesh17/SoftwareEngineeringAgents`, then `/plugin install sea@sea`.
+
+## Example prompts
+
+Open Claude Code in your project folder and type `/sea:orchestrate`. When the orchestrator asks what you want, answer in plain words, for example:
+
+- In an empty folder: "Build a REST API for a to-do list with FastAPI and SQLite, with pytest tests for every endpoint."
+- In an existing web app: "Add a CSV export button to the orders page. It should export the rows currently shown, with the active filters applied."
+- In an existing project: "Fix the bug where signing in with an email that has capital letters fails, and add a test that reproduces it."
+- In an existing frontend: "Redesign the settings page so it works on phones; keep its behavior and API calls the same."
+
+The orchestrator then asks a few scoping questions, shows you the plan and architecture for approval, and builds in milestones.
+
 ## What it runs, reads and writes
 
 The plugin ships only Markdown: prompts and two templates. It has no scripts, no MCP servers and no hooks, and it sends no data to any service of its own.
