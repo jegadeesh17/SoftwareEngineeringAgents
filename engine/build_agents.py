@@ -51,7 +51,7 @@ PLUGIN_NAME = "sea"
 PLUGIN_DISPLAY_NAME = "SEA: Software Engineering Agents"
 # Installs and the directory move to a new release only when this changes: bump it for every release
 # (fix 1.0.1, feature 1.1.0, breaking change 2.0.0); commits in between stay unreleased
-PLUGIN_VERSION = "1.0.0"
+PLUGIN_VERSION = "1.1.0"
 MARKETPLACE_NAME = "sea"
 REPOSITORY_URL = "https://github.com/jegadeesh17/SoftwareEngineeringAgents"
 AUTHOR_NAME = "Jegadeesh D"
