@@ -5,10 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 @AGENTS.md
 
 ## Operating modes
-- `principal_architect` is the default: the user proposes modules, data flow and seams; the architect only critiques (2-3 provocations, 2+ options, no pick); choices are recorded as an ADR in `docs/DECISIONS.md` before tasks are planned.
+- `principal_architect` is the default: the user proposes modules, data flow and seams, or says "teach me" for a part; the architect critiques proposed parts (2-3 provocations, 2+ options, no pick) and teaches "teach me" parts (a Lesson with a recommendation, the user chooses with a one-sentence reason, saved under ### Learning notes in the private docs/PROJECT_MENTAL_MODEL.md); choices are recorded as an ADR in `docs/DECISIONS.md` before tasks are planned.
 - Seam Lock: a `"kind": "seam"` task (interfaces, in-memory fake, contract tests) is signed off by the user, then its files are `locked_interfaces` that builders may not change.
 - Split circuit breaker: tactical failures retry up to 3 times; seam failures have a retry cap of 0 and escalate to the user. The builder boundary guardrail and the reviewer's entropy audit belong to this mode too.
-- Viva-Voce gate: after an APPROVED review the reviewer (still read-only) asks 2 questions, grades the user's answers and the orchestrator logs them in `docs/viva-log.md`.
+- Viva-Voce gate: after an APPROVED review the reviewer (still read-only) asks 2 architecture questions (a design decision and system behavior, never code lines), grades the user's answers and the orchestrator logs them in `docs/viva-log.md`.
 - `client_delivery` is opt-in and keeps the old behavior: no proposal gate, seam lock, split breaker, entropy audit or viva. Shared sources: `agents/shared/architecture-glossary.md`, `agents/shared/candor.md`.
 - Anti-sycophancy: never praise or blindly validate the user's architectural choices; be a candid peer engineer.
 

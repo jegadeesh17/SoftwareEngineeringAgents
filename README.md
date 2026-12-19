@@ -77,7 +77,7 @@ At the end you have working code, passing tests, one git commit per verified tas
 In short:
 
 1. **Interview.** The orchestrator, the only agent that talks to you, asks about your vision, users, errors and non-goals, and sets up the repository.
-2. **Approve the scope.** It stops until you say yes. In `principal_architect` mode you then propose the architecture yourself, and the architect critiques it.
+2. **Approve the scope.** It stops until you say yes. In `principal_architect` mode you then propose the architecture yourself and the architect critiques it, or you say "teach me" for any part and the architect explains the options and recommends one for you to choose.
 3. **Design.** Sub-agents write the spec and the architecture. For a UI, you click through a prototype before the architecture is frozen.
 4. **Plan and walkthrough.** The task planner splits the work into milestones. The orchestrator shows you a walkthrough and stops again until you approve it.
 5. **Build, task by task.** A developer writes tests first, then the code. The orchestrator re-runs the tests itself and commits only when they pass.
@@ -95,8 +95,8 @@ You <──> ORCHESTRATOR (the only agent that talks to you)
           │         (existing code only)
           3. Interviews you: UX, errors, non-goals
           4. STOPS: "Do you approve this scope?"  <- nothing is built without your yes
-          │     principal_architect: YOU propose modules, data flow and seams ("you decide" is refused),
-          │     architect critiques with provocations, you choose and justify -> ADR in docs/DECISIONS.md
+          │     principal_architect: YOU propose modules, data flow and seams, or say "teach me" for a part,
+          │     architect critiques (or teaches and recommends), you choose and justify -> ADR in docs/DECISIONS.md
           │     └─> ui-reviewer ───────> "before" screenshots (existing UI only)
           │
           ├─> product-analyst ────────> docs/SPEC.md
@@ -126,7 +126,7 @@ You <──> ORCHESTRATOR (the only agent that talks to you)
           │   for each milestone:
           ├─> qa-tester ──────────────> tests for uncovered criteria and cross-task wiring, full suite
           ├─> adversarial-reviewer ───> read-only audit + entropy check -> APPROVED or REJECTED
-          ├─> viva-voce (principal_architect) ─> 2 questions, YOU answer, graded until PASS -> docs/viva-log.md
+          ├─> viva-voce (principal_architect) ─> 2 architecture questions, YOU answer, graded until PASS -> docs/viva-log.md
           ├─> security-reviewer ──────> read-only security audit (sensitive-data only)
           ├─> ui-reviewer (UI only) ──> screenshots + UI craft audit -> APPROVED or REJECTED
           └─> YOU test it (UAT) ──────> feedback triaged and fixed until you accept the milestone
@@ -172,9 +172,9 @@ AI coding agents tend to fail in predictable ways. Each one has a specific guard
 | Builds the wrong thing | **Approval gate.** The orchestrator interviews you and stops until you approve the scope. It never approves on your behalf. |
 | Says "tests pass" without proof | **Verify, don't trust.** A task is done only when the orchestrator re-runs the recorded test command itself and sees exit code 0. |
 | Loops forever on a failing fix | **Bounded retries.** A tactical failure (syntax, typo, logic inside one module) goes back to the developer up to 3 times, then the orchestrator asks you. |
-| The AI invents the architecture for you | **Architecture proposal gate.** You sketch the deep modules, data flow and seams first. The architect only critiques, with 2-3 provocations and at least 2 options each, and never picks. Your choices are recorded as an ADR before any task is planned. |
+| The AI invents the architecture for you | **Architecture proposal gate.** You sketch the deep modules, data flow and seams first, and the architect critiques with 2-3 provocations and at least 2 options each, without picking. For any part you can't decide yet, say "teach me": you answer a few questions, the architect explains the options and recommends one, and you choose and say why in one sentence. Lessons are kept in your private notes; your choices are recorded as an ADR before any task is planned. |
 | Design failures hide inside retries | **Split circuit breaker.** A seam or contract failure gets 0 retries and goes straight to you. Interfaces are locked (Seam Lock) before implementation, and builders cannot edit them. |
-| You cannot explain the code that was built | **Viva-voce gate.** After the milestone review passes, the reviewer asks you 2 technical questions about the code and grades your typed answers. The milestone is not complete until you can explain it. |
+| You cannot defend the architecture that was built | **Viva-voce gate.** After the milestone review passes, the reviewer asks you 2 questions about the architecture: why you chose one design over its alternative, and how the system behaves when a dependency fails or load spikes. It never asks about specific files or lines of code. The milestone is not complete until you can defend it. |
 | Nobody checks the work | **Adversarial review.** A read-only reviewer audits every milestone and returns APPROVED or REJECTED. |
 | Security is an afterthought | **Security review at two points.** For projects that handle personal, health, payment or credential data, a read-only security reviewer checks the architecture's security section before any task is planned, then audits each milestone for authorization gaps, injection and leaked secrets. |
 | Agents can do too much | **Least privilege.** Each role gets only the tools it needs: planners have no shell, and the reviewer cannot edit files. |
@@ -187,7 +187,7 @@ AI coding agents tend to fail in predictable ways. Each one has a specific guard
 
 ## Glossary
 
-- **`principal_architect` mode:** the default. You design the architecture and defend your choices; the agents critique and build.
+- **`principal_architect` mode:** the default. You design the architecture and defend your choices, or learn the parts you can't design yet through "teach me"; the agents critique, teach and build.
 - **`client_delivery` mode:** the hands-off mode for non-technical builders. The team makes the architecture choices and skips the architecture proposal, Seam Lock, split circuit breaker, entropy audit and viva.
 - **Sub-agent:** a specialist AI agent (for example the architect or a developer) that the orchestrator hands one job to.
 - **Module:** any unit of code (service, class, function group) with an interface (what callers must know) and an implementation (the details it hides).
@@ -197,7 +197,7 @@ AI coding agents tend to fail in predictable ways. Each one has a specific guard
 - **ADR (Architecture Decision Record):** a short dated note in `docs/DECISIONS.md` that records a design choice and why it was made.
 - **Split circuit breaker:** small mistakes get up to 3 automatic retries; a failure at a seam gets none and comes straight to you, because it usually means the design is wrong.
 - **Entropy audit:** part of the adversarial review that fails the milestone on design decay: shallow modules, the same rule written in two places, seams without tests, or edits to locked interfaces.
-- **Viva-voce (viva):** a short oral-exam-style check. After a review passes, you answer 2 questions about the code so you can show you understand it.
+- **Viva-voce (viva):** a short oral-exam-style check. After a review passes, you answer 2 questions about the architecture (a design decision and how the system behaves under failure) so you can show you can defend it.
 - **Milestone:** a group of tasks that ends in something you can test. A new project has three: M1 MVP, M2 Core, M3 Polish.
 - **UAT (user acceptance testing):** you try the milestone yourself and accept it or send feedback.
 - **Retro:** a log of what went well and wrong in one build, kept on your machine and used to improve the team.
